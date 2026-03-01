@@ -1,0 +1,150 @@
+# config/tables.yml
+#
+# Source tables to sync from warehouse → analytics.
+# Partition column: reported (timestamp with time zone)
+# High-water mark column: saved_timestamp (when row was written to source)
+
+tables:
+  # === ENTITY TABLES (no partitioning — small, updated in place) ===
+  - name: patient_f_client
+    category: entity
+    partitioned: false
+    priority: high
+
+  - name: household
+    category: entity
+    partitioned: false
+    priority: high
+
+  - name: contact
+    category: entity
+    partitioned: false
+    priority: high
+
+  # === RECORD TABLE ===
+  - name: data_record
+    category: record
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  # === SERVICE TABLES (partitioned by reported) ===
+  - name: community_event
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: medium
+
+  - name: death_report
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: medium
+
+  - name: death_review
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: medium
+
+  - name: defaulter_follow_up
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: family_planning
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: household_visit
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: immunization
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: immunization_service
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: immunization_status
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: over_five_assessment
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: postnatal_care_service
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: postnatal_care_service_newborn
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: pregnancy_home_visit
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: referral_follow_up
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: medium
+
+  - name: sha_registration
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: medium
+
+  - name: u5_assessment
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: high
+
+  - name: wash
+    category: service
+    partitioned: true
+    partition_column: reported
+    earliest_date: "2020-01-01"
+    priority: medium

@@ -1,0 +1,15 @@
+# scripts/crontab.example — install with: crontab scripts/crontab.example
+PIPELINE_DIR=/home/kitsao/Documents/datalyticscraft/projects/medic/analytics-project
+SHELL=/bin/bash
+
+# Incremental sync: every hour
+0 * * * *   cd $PIPELINE_DIR && source .env && ./scripts/incremental_sync.sh >> /var/log/analytics-sync.log 2>&1
+
+# Partition maintenance: daily midnight
+0 0 * * *   cd $PIPELINE_DIR && source .env && psql "$TARGET_CONNSTR" -c "SELECT pipeline.maintain_all_partitions();" >> /var/log/analytics-sync.log 2>&1
+
+# Health check: every 15 minutes
+*/15 * * * * cd $PIPELINE_DIR && source .env && ./scripts/health_check.sh >> /var/log/analytics-health.log 2>&1
+
+# Cleanup old sync logs: weekly Sunday 3am
+0 3 * * 0   cd $PIPELINE_DIR && source .env && psql "$TARGET_CONNSTR" -c "DELETE FROM pipeline.sync_log WHERE started_at < now() - interval '30 days';" >> /var/log/analytics-sync.log 2>&1
