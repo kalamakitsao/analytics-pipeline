@@ -21,6 +21,11 @@ tables:
     partitioned: false
     priority: high
 
+  - name: chp_hierarchy
+    category: entity
+    partitioned: false
+    priority: high
+
   # === RECORD TABLE ===
   - name: data_record
     category: record
